@@ -81,10 +81,10 @@ clean:
 	@-rm -f $(OBJ) $(LIBFT_OBJ)
 
 fclean: clean
-	@-rm -f $(NAME) $(LIBFT_NAME)
+	@-rm -f $(NAME)
 
 re: fclean all
 
-#bonus: $(NAME)
+bonus: $(NAME)
 
 .PHONY: clean fclean re all
