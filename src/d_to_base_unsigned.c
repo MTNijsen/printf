@@ -6,7 +6,7 @@
 /*   By: mnijsen <mnijsen@student.codam.nl>           +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2023/11/11 12:49:13 by mnijsen       #+#    #+#                 */
-/*   Updated: 2023/11/13 18:04:03 by mnijsen       ########   odam.nl         */
+/*   Updated: 2023/11/15 13:14:52 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,7 +34,7 @@ char	*ud_to_base(size_t input, char *base_chars)
 	char		*output;
 	int			i;
 
-	output = (char *)malloc((digits + 1) * sizeof(char));
+	output = (char *)ft_calloc((digits + 1), sizeof(char));
 	if (!output)
 		return (NULL);
 	i = 1;
@@ -45,6 +45,5 @@ char	*ud_to_base(size_t input, char *base_chars)
 		output[digits - i++] = base_chars[input % base];
 		input /= base;
 	}
-	output[digits] = '\0';
 	return (output);
 }

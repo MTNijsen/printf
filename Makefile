@@ -1,7 +1,7 @@
 NAME	= libftprintf.a
 LIBFT_NAME = libft.a
 CC = cc
-CFLAGS= -Wall -Wextra -Werror #-g -fsanitize=address
+CFLAGS= -Wall -Wextra -Werror -g #-g -fsanitize=address
 SRC := src/d_to_base_signed.c \
 		src/d_to_base_unsigned.c \
 		src/ft_printf_flag.c \
@@ -85,6 +85,6 @@ fclean: clean
 
 re: fclean all
 
-bonus: $(NAME)
+#bonus: $(NAME)
 
 .PHONY: clean fclean re all

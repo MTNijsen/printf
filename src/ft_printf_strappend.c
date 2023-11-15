@@ -6,7 +6,7 @@
 /*   By: mnijsen <mnijsen@student.codam.nl>           +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2023/11/06 23:24:55 by mnijsen       #+#    #+#                 */
-/*   Updated: 2023/11/13 17:40:50 by mnijsen       ########   odam.nl         */
+/*   Updated: 2023/11/15 13:07:39 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,9 @@ t_output	*ft_printf_strappend(t_output *output, const char *s2)
 {
 	char	*str;
 
-	if (!output || !s2)
+	if (!s2)
+		return (ft_printf_freeoutput(output));
+	if (!output)
 		return (NULL);
 	str = char_array_join(output->str, s2, output->len);
 	output->len += ft_strlen(s2);

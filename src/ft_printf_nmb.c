@@ -6,7 +6,7 @@
 /*   By: mnijsen <mnijsen@student.codam.nl>           +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2023/11/13 17:41:54 by mnijsen       #+#    #+#                 */
-/*   Updated: 2023/11/13 17:56:59 by mnijsen       ########   odam.nl         */
+/*   Updated: 2023/11/15 13:00:15 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,9 @@ t_output	*ft_printf_dec(t_output *output, va_list args)
 	str = d_to_base(input, "0123456789");
 	if (!str)
 		return (ft_printf_freeoutput(output));
-	if (output->flag & (1 << 0) && str[0] != '-')
+	if (output->flag & PLUS && str[0] != '-')
 		output = ft_printf_charappend(output, '+');
-	else if (output->flag & (1 << 1) && str[0] != '-')
+	else if (output->flag & SPACE && str[0] != '-')
 		output = ft_printf_charappend(output, ' ');
 	output = ft_printf_strappend(output, str);
 	free(str);
@@ -47,7 +47,7 @@ t_output	*ft_printf_hex_l(t_output *output, va_list args)
 	size_t const	input = (size_t)va_arg(args, unsigned int);
 	char			*str;
 
-	if (output->flag & (1 << 2) && input != 0)
+	if (output->flag & HASH && input != 0)
 	{
 		output = ft_printf_strappend(output, "0x");
 		if (!output)
@@ -66,7 +66,7 @@ t_output	*ft_printf_hex_u(t_output *output, va_list args)
 	size_t const	input = (size_t)va_arg(args, unsigned int);
 	char			*str;
 
-	if (output->flag & (1 << 2) && input != 0)
+	if (output->flag & HASH && input != 0)
 	{
 		output = ft_printf_strappend(output, "0X");
 		if (!output)

@@ -6,7 +6,7 @@
 /*   By: mnijsen <mnijsen@student.codam.nl>           +#+                     */
 /*                                                   +#+                      */
 /*   Created: 2023/11/11 12:50:34 by mnijsen       #+#    #+#                 */
-/*   Updated: 2023/11/13 17:55:59 by mnijsen       ########   odam.nl         */
+/*   Updated: 2023/11/15 13:30:10 by mnijsen       ########   odam.nl         */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,11 @@
 
 t_output	*ft_printf_sign_flag(t_output *output, va_list args)
 {
-	if (output->flag & (1 << 1))
-		output->flag ^= 1 << 1;
-	output->flag |= 1 << 0;
+	if (!output)
+		return (output);
+	if (output->flag & SPACE)
+		output->flag ^= SPACE;
+	output->flag |= PLUS;
 	if (args)
 		;
 	return (output);
@@ -24,9 +26,11 @@ t_output	*ft_printf_sign_flag(t_output *output, va_list args)
 
 t_output	*ft_printf_space_flag(t_output *output, va_list args)
 {
-	if (output->flag & (1 << 0))
+	if (!output)
 		return (output);
-	output->flag |= 1 << 1;
+	if (output->flag & PLUS)
+		return (output);
+	output->flag |= SPACE;
 	if (args)
 		;
 	return (output);
@@ -34,7 +38,9 @@ t_output	*ft_printf_space_flag(t_output *output, va_list args)
 
 t_output	*ft_printf_hash_flag(t_output *output, va_list args)
 {
-	output->flag |= 1 << 2;
+	if (!output)
+		return (output);
+	output->flag |= HASH;
 	if (args)
 		;
 	return (output);
@@ -42,7 +48,9 @@ t_output	*ft_printf_hash_flag(t_output *output, va_list args)
 
 t_output	*ft_printf_finish_flag(t_output *output, va_list args)
 {
-	output->flag |= 1 << 3;
+	if (!output)
+		return (output);
+	output->flag |= F;
 	if (args)
 		;
 	return (output);
